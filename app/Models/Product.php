@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\ProductType;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -25,5 +26,16 @@ final class Product extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'type' => ProductType::class,
+            'is_active' => 'boolean',
+        ];
     }
 }
